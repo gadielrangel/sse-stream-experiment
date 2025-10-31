@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HTML 5 Boilerplate</title>
+  </head>
+  <body>
+    <h2>Real-time response</h2>
+    <p id="resp"></p>
+    <script>
+      const sse = new EventSource('/events')
+      const resp = document.getElementById('resp')
+      
+
+      sse.onmessage = function (event) {
+        resp.innerHTML += event.data + ' '; 
+      }
+    </script>
+  </body>
+
+</html>
